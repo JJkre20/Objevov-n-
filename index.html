@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>Agent Academy // Progress OS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <p class="eyebrow">PERSONAL SYSTEM</p>
+          <h1>AGENT<span>_</span>ACADEMY</h1>
+        </div>
+      </div>
+      <div class="system-status"><i></i> SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CURRENT MISSION</p>
+        <h2>Mastering AI agents</h2>
+        <p class="subtitle">8 uzlů znalostí · praktické mise · osobní pokrok</p>
+      </div>
+      <div class="progress-orb" id="progressOrb" style="--progress: 0">
+        <div class="orb-core">
+          <strong id="progressPercent">0%</strong>
+          <span>SYNC</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="stats-panel">
+        <div class="panel-label">MISSION CONTROL</div>
+        <div class="stat">
+          <span>Dokončeno</span>
+          <strong id="completedCount">0 / 8</strong>
+        </div>
+        <div class="stat">
+          <span>Aktivní mise</span>
+          <strong id="activeCount">0</strong>
+        </div>
+        <div class="stat">
+          <span>Streak</span>
+          <strong id="streakCount">0 dní</strong>
+        </div>
+        <button class="reset-button" id="resetButton" type="button">Resetovat pokrok</button>
+      </aside>
+
+      <section class="missions-panel">
+        <div class="panel-head">
+          <div class="panel-label">LEARNING GRID</div>
+          <div class="filters" role="group" aria-label="Filtr">
+            <button class="filter active" data-filter="all" type="button">Vše</button>
+            <button class="filter" data-filter="todo" type="button">Čeká</button>
+            <button class="filter" data-filter="active" type="button">Běžící</button>
+            <button class="filter" data-filter="done" type="button">Hotovo</button>
+          </div>
+        </div>
+        <div class="mission-grid" id="missionGrid"></div>
+      </section>
+    </section>
+
+    <footer>
+      <span>PROGRESS_OS v1.0</span>
+      <span>DATA // local browser storage</span>
+    </footer>
+  </main>
+
+  <dialog id="missionDialog">
+    <form method="dialog" class="dialog-card">
+      <button class="close-button" value="cancel" aria-label="Zavřít">×</button>
+      <p class="eyebrow" id="dialogIndex">NODE 01</p>
+      <h3 id="dialogTitle">Téma</h3>
+      <p id="dialogDescription" class="dialog-description"></p>
+
+      <label for="dialogStatus">Stav mise</label>
+      <select id="dialogStatus">
+        <option value="todo">Nezačato</option>
+        <option value="active">Rozpracováno</option>
+        <option value="done">Hotovo</option>
+      </select>
+
+      <label for="dialogNote">Praktický výstup / poznámka</label>
+      <textarea id="dialogNote" rows="5" placeholder="Co jsem vytvořil/a, ověřil/a nebo zjistil/a?"></textarea>
+
+      <button class="save-button" id="saveButton" value="default" type="button">ULOŽIT NODE</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
